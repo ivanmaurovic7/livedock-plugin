@@ -1,0 +1,43 @@
+{
+  "name": "livedock",
+  "displayName": "LiveDock",
+  "version": "1.0.0",
+  "description": "Publish the apps you build with Claude to your own private server, with HTTPS, backups and your own domain, and keep Claude connected to them after they go live.",
+  "author": {
+    "name": "PAL SOFTWARE d.o.o.",
+    "email": "support@livedock.app",
+    "url": "https://livedock.app"
+  },
+  "homepage": "https://livedock.app",
+  "license": "MIT",
+  "keywords": [
+    "hosting",
+    "deploy",
+    "publish",
+    "mcp",
+    "apps"
+  ],
+  "icon": ".claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://livedock.app/privacy",
+  "network": {
+    "hosts": [
+      "livedock.app"
+    ]
+  },
+  "mcpServers": {
+    "livedock": {
+      "type": "http",
+      "url": "https://livedock.app/mcp"
+    },
+    "livedock-publish": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/server/index.mjs"
+      ],
+      "env": {
+        "LIVEDOCK_SERVER_URL": "https://livedock.app",
+        "LIVEDOCK_APP_TOOLS": "false"
+      }
+    }
+  }
+}
