@@ -1,0 +1,17 @@
+{
+  "name": "livedock",
+  "owner": {
+    "name": "PAL SOFTWARE d.o.o.",
+    "email": "support@livedock.app"
+  },
+  "metadata": {
+    "description": "LiveDock: publish the apps you build with Claude to your own private server."
+  },
+  "plugins": [
+    {
+      "name": "livedock",
+      "source": "./",
+      "description": "Publish the apps you build with Claude to your own private server, with HTTPS, backups and your own domain."
+    }
+  ]
+}
