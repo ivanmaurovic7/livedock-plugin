@@ -1,0 +1,14 @@
+{
+  "name": "livedock",
+  "version": "1.0.0",
+  "description": "Keep Claude connected to the apps you published with LiveDock: check status and logs, roll back, approve requests and use each app's own tools from any chat.",
+  "author": { "name": "PAL SOFTWARE d.o.o.", "email": "support@livedock.app", "url": "https://livedock.app" },
+  "homepage": "https://livedock.app",
+  "license": "MIT",
+  "keywords": ["hosting", "deploy", "publish", "mcp", "apps"],
+  "icon": ".claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://livedock.app/privacy",
+  "mcpServers": {
+    "livedock": { "type": "http", "url": "https://livedock.app/mcp" }
+  }
+}
