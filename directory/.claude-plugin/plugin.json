@@ -1,7 +1,7 @@
 {
   "name": "livedock",
   "displayName": "LiveDock",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Keep Claude connected to the apps you published with LiveDock: check status and logs, roll back, approve requests and use each app's own tools from any chat.",
   "author": {
     "name": "PAL SOFTWARE d.o.o.",
