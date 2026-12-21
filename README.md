@@ -4,6 +4,15 @@ Publish the apps you build with Claude to your own private server, and keep Clau
 
 Ask Claude to put an app online and LiveDock runs it on a private server with HTTPS, nightly backups and an address you can share or replace with your own domain. Publishing changes is one more request: LiveDock backs up the data first and keeps the previous version online if the new one doesn't start. Your published apps can also expose tools to Claude, so you can say "add client Novak d.o.o. in my accounting app" from any chat.
 
+## Install
+
+- **Claude app:** Plugins → Add → Add marketplace → `ivanmaurovic7/livedock-plugin`, then add **LiveDock**.
+- **Claude Code:**
+
+  ```
+  /plugin install livedock --marketplace ivanmaurovic7/livedock-plugin
+  ```
+
 ## Use it
 
 1. Add the plugin, then connect the **LiveDock** connector from the plugin's Connectors tab and sign in with Google.
