@@ -8,13 +8,13 @@ LiveDock runs the apps you build with Claude on your own private server, with HT
 
 1. Add the plugin, then connect the **LiveDock** connector and sign in with Google.
 2. Ask Claude about your apps, or use an app's tools by name.
-3. To publish an app from your computer, add the LiveDock desktop extension: download it from [livedock.app](https://livedock.app/download/livedock.mcpb) and double-click it.
+3. Publishing apps from your computer is set up separately, from the dashboard at [livedock.app](https://livedock.app).
 
 Permissions, approvals, backups, domains and private access are in the dashboard at [livedock.app](https://livedock.app).
 
 ## What's inside
 
-- **Skill `livedock`**: how Claude checks on, rolls back and uses your live apps, and where publishing happens.
+- **Skill `livedock`**: how Claude checks on, rolls back and uses your live apps.
 - **Connector `livedock`** (remote, `https://livedock.app/mcp`): your apps, their status and logs, and each app's own tools. Sign-in uses OAuth with your Google account.
 
 ## Data
