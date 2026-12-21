@@ -19,7 +19,7 @@ Call the app's own tools (for example `accounting__find_clients`). If a tool ret
 
 ## Publish an app or changes
 
-Publishing reads the app folder on the user's computer, so it needs the LiveDock desktop extension in the Claude desktop app. If its `livedock_publish` tool isn't available, tell the user to download it from https://livedock.app/download/livedock.mcpb, double-click the file to add it to Claude, and ask again.
+Publishing an app from the user's computer is not part of this plugin. If the user asks to publish and you have no publishing tool, tell them they can set up publishing from the LiveDock dashboard at https://livedock.app.
 
 ## Don't
 
