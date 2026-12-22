@@ -1,7 +1,7 @@
 {
   "name": "livedock",
   "displayName": "LiveDock",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Publish the apps you build with Claude to your own private server, with HTTPS, backups and your own domain, and keep Claude connected to them after they go live.",
   "author": {
     "name": "PAL SOFTWARE d.o.o.",
