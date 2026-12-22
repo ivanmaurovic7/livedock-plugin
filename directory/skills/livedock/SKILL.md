@@ -18,20 +18,11 @@ Confirm which folder to publish before you start. Then:
 
 1. **Check for `livedock.json`** in the folder. If it is there, it holds the app's name and settings. If it is not, choose a name for the app: 2–31 lowercase letters, digits or dashes, starting with a letter (for example from the folder name), and tell the user.
 
-2. **Pack the folder** into a `.tar.gz` archive of its contents. Leave out dependencies, secrets and the app's data folders (the `persistent` folders in `livedock.json`, often `data`). LiveDock also strips these on its side. For example, run inside the folder:
-
-   ```bash
-   tar -czf /tmp/livedock-app.tgz --exclude=./node_modules --exclude=./.git --exclude='./.env*' --exclude=./data .
-   ```
+2. **Pack the folder** into a gzip-compressed tar archive (.tar.gz) of its contents, run from inside the folder so the files sit at the top of the archive. Leave out dependencies (node_modules), version control (.git), secrets (.env files) and the app's data folders (the `persistent` folders in `livedock.json`, often `data`). LiveDock also strips these on its side.
 
 3. **Upload it.** Call `livedock_upload_start`. It returns an `upload_id` and an `upload_url`.
-   - If you can run commands with internet access, send the archive with one PUT:
-
-     ```bash
-     curl -sS --fail -T /tmp/livedock-app.tgz "<upload_url>"
-     ```
-
-   - If that address cannot be reached (for example, your commands have no internet access), send the archive through the connector instead: base64-encode it, split the text into pieces of at most 60,000 characters, and call `livedock_upload_part` for each piece in order (`part` 1, 2, 3…) with the same `upload_id`. If your environment can fill a tool argument from a file, use that for `content` instead of typing the text.
+   - If your commands have internet access, send the whole archive to the `upload_url` with one HTTP PUT request.
+   - If that address cannot be reached, send the archive through the connector instead: encode it as Base64 text, split the text into pieces of at most 60,000 characters, and call `livedock_upload_part` for each piece in order (`part` 1, 2, 3…) with the same `upload_id`. If your environment can fill a tool argument from a file, use that for `content` instead of typing the text.
 
 4. **Publish.** Call `livedock_publish` with the `upload_id`, and with `app` set to the name when the folder has no `livedock.json`. It waits about 45 seconds. If it returns a `job_id`, follow it with `livedock_job_status` until it is done. The first publish creates the user's server and takes a few minutes.
 
@@ -41,7 +32,7 @@ Confirm which folder to publish before you start. Then:
 
 ### The app's data on the first publish
 
-If the app keeps data in its folder (a `data/` folder, a SQLite file) and this is its first publish, ask whether to copy that data to the server. If yes, pack only the data folders into a second archive (for example `tar -czf /tmp/livedock-data.tgz data`), upload it the same way with `livedock_upload_start` and `kind` set to `data`, and pass its `upload_id` as `data_upload_id` to `livedock_publish`. Data is copied only when the server has none yet, so publishing changes never overwrites live data.
+If the app keeps data in its folder (a `data/` folder, a SQLite file) and this is its first publish, ask whether to copy that data to the server. If yes, pack only the data folders into a second .tar.gz archive, upload it the same way with `livedock_upload_start` and `kind` set to `data`, and pass its `upload_id` as `data_upload_id` to `livedock_publish`. Data is copied only when the server has none yet, so publishing changes never overwrites live data.
 
 ### Publishing changes
 
@@ -53,7 +44,7 @@ After an app is live, offer to add tools so Claude can work with it (for example
 
 - `name`, `description`, and `access`: `"read"` or `"write"`
 - `input`: a JSON schema for its arguments
-- `http`: `{ "method": "GET", "path": "/api/clients" }`, calling one of the app's own API routes
+- `http`: the `method` and `path` of one of the app's own API routes that the tool calls
 
 Write tools are set to "ask me first" on the live app until the user changes that in the dashboard. After the next publish, the tools appear in the **livedock** connector as `<app>__<tool>`.
 
@@ -65,7 +56,7 @@ Write tools are set to "ask me first" on the live app until the user changes tha
 
 ## Use an app's tools
 
-Call the app's own tools (for example `accounting__find_clients`). If a tool returns `pending_approval`, the user has set it to "Ask me": ask them to approve it in the LiveDock dashboard at https://livedock.app, then check the result with that app's `livedock_check_request` tool. `livedock_pending_approvals` lists what is waiting.
+Call the app's own tools (for example `accounting__find_clients`). If a tool returns `pending_approval`, the user has set it to "Ask me": ask them to approve it in the LiveDock dashboard, then check the result with that app's `livedock_check_request` tool. `livedock_pending_approvals` lists what is waiting.
 
 ## Don't
 
